@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "build:single": "vite build --config soft-matter/vite.config.single.ts && node soft-matter/scripts/make-single-html.mjs",
-    "test": "node --test soft-matter/tests/softbody.test.mjs scripts/site.test.mjs"
+    "test": "node --test soft-matter/tests/softbody.test.mjs scripts/site.test.mjs 3d-gallery/tests/phone.test.mjs"
   },
   "dependencies": {
     "@fontsource/playfair-display": "^5.0.0",

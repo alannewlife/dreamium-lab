@@ -1,6 +1,6 @@
 # 三维交互展台 · 3D Gallery
 
-Dreamium Lab 第 003 件实验。并排体验 Blender 导出模型与 Three.js 实时场景：工业泵拆解、折叠手机和办公建筑。支持同步旋转缩放、拆解进度、手机开合和建筑楼层选择。
+Dreamium Lab 第 003 件实验。并排体验 Blender 导出模型与 Three.js 实时场景：工业泵拆解、折叠手机和办公建筑。支持同步旋转缩放、拆解进度、手机开合和建筑楼层选择。手机「完全拉开」会自动展平，分开内屏、中框、内部件与外壳；点「装配」回到原开合角。
 
 - 本地：`http://localhost:3000/3d-gallery/`
 - 线上：[lab.dreamium.si/3d-gallery/](https://lab.dreamium.si/3d-gallery/)

@@ -19,7 +19,7 @@ const resetBlender=$('#reset-blender'), floorSelect=$('#building-floor'), floorW
 const ui=[play,scrub,startButton,endButton,reset,resetBlender,back,finish,fold,floorSelect];
 const modes={
  pump:{title:'工业泵',badge:'工业设备 / 离心泵',desc:'原 Blender 动画。电机、联轴器和泵头沿主轴向两端拆开。',play:'播放拆解',replay:'重播拆解',before:'装配',after:'完全拆开',slider:'拆解进度',hint:'点选零件查看说明',width:null},
- phone:{title:'iPhone Duo 外观研究',badge:'消费电子 / 双屏折叠',desc:'按 Apple 官网尺寸和外观自建；用横向整屏、抛光边框和双摄细节呈现。',play:'播放拆件',replay:'重播拆件',before:'装配',after:'拆开',slider:'拆件进度',hint:'可拖动开合角度，也可点后摄、侧键或顶部查看特写。'},
+ phone:{title:'iPhone Duo 外观研究',badge:'消费电子 / 双屏折叠',desc:'按 Apple 官网尺寸和外观自建；用横向整屏、抛光边框和双摄细节呈现。',play:'播放拆件',replay:'重播拆件',before:'装配',after:'完全拉开',slider:'拆件进度',hint:'点「完全拉开」，内屏、中框、主板和背壳分层排开；可点后摄看镀层与镜片。'},
  building:{title:'办公建筑',badge:'建筑 / transcosmos 办公楼外观参考',desc:'按照片重建银灰面板、退台和顶部标志，内部是示意设计。',play:'播放剖切',replay:'重播剖切',before:'完整外观',after:'看内部',slider:'剖切进度',hint:'切到内部，查看楼层布局'}
 };
 const pumpLabels={FanCover:['电机后端罩','保护内部风扇'],MotorFan:['电机风扇','为电机散热'],Motor:['电机','带动驱动轴旋转'],MotorEnd:['电机前端盖','位于电机与联轴器之间'],Coupling:['联轴器','连接电机和泵轴'],Body:['泵体','容纳叶轮并引导流体'],Rotor:['叶轮','将液体甩向外缘'],Seal:['密封垫','密封泵体与前盖的接合面'],Cover:['前盖','连接轴向进口']};
@@ -71,19 +71,19 @@ function run(){
  }
  const pmrem=new T.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(env,.024,.1,30).texture;scene.environmentIntensity=.8;pmrem.dispose();
 
- let active=null,keyName=null,token=0,progress=0,foldValue=132,playing=false,last=0,reverse=false,dark=false,dirty=true,selected='',hitMeshes=[],lookup=new WeakMap(),lastPointer=null,floorIndex=null,fromBlender=false,leftReady=false,preset=null;
+ let active=null,keyName=null,token=0,progress=0,foldValue=132,playing=false,last=0,reverse=false,dark=false,dirty=true,selected='',hitMeshes=[],lookup=new WeakMap(),lastPointer=null,floorIndex=null,fromBlender=false,leftReady=false,preset=null,phoneLift=0,returnAngle=null;
  const cache=new Map(),ray=new T.Raycaster(),pointer=new T.Vector2();
  const factories={pump:createPump,phone:()=>createPhone(T),building:()=>createBuilding(T)};
 
  function fit(){
   if(!active)return;
   const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;const ratio=w/h;
-  const base=framingWidth(),wide=Math.max(base,base/1.85*ratio),tall=wide/ratio;
+  const base=framingWidth(),wide=Math.max(base,base/(active.maxAspect??1.85)*ratio),tall=wide/ratio;
   Object.assign(camera,{left:-wide/2,right:wide/2,top:tall/2,bottom:-tall/2});
   camera.updateProjectionMatrix();dirty=true;
  }
  function framingWidth(){return preset?.width||(floorIndex!==null&&active.floorView?.(floorIndex)?.width)||(typeof active.width==='function'?active.width(progress):active.camera.width)||9;}
- function syncBlender(){if(active&&leftReady){blender.pose(progress,framingWidth(),floorIndex!==null?active.floorNames[floorIndex]:poseCaption(keyName,progress));}}
+ function syncBlender(){if(active&&leftReady){blender.pose(progress,framingWidth(),floorIndex!==null?active.floorNames[floorIndex]:poseCaption(keyName,progress),active.maxAspect);}}
  function view(isBack=false){
   preset=null;presetBtns.forEach(b=>b.setAttribute('aria-pressed','false'));
   const cfg=(floorIndex!==null&&active.floorView?.(floorIndex))||active.camera;reverse=isBack;
@@ -92,7 +92,7 @@ function run(){
    if(active.cameraBack?.position){loc=active.cameraBack.position;dest=active.cameraBack.target??cfg.target;}
    else loc=[2*dest[0]-loc[0],loc[1],2*dest[2]-loc[2]];
   }
-  camera.position.set(...loc);camera.zoom=1;orbit.target.set(...dest);orbit.update();fit();back.textContent=reverse?'看正面':'看背面';stage.dataset.view=reverse?'back':'reset';blender.setView(camera,orbit.target);
+  camera.position.set(...loc);camera.position.y+=phoneLift;camera.zoom=1;orbit.target.set(...dest);orbit.target.y+=phoneLift;orbit.update();fit();back.textContent=reverse?'看正面':'看背面';stage.dataset.view=reverse?'back':'reset';blender.setView(camera,orbit.target);
  }
  new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(w&&h){renderer.setSize(w,h,false);fit();}}).observe(stage);
  orbit.addEventListener('change',()=>{dirty=true;if(!fromBlender&&leftReady)blender.setView(camera,orbit.target);});orbit.addEventListener('start',()=>stage.dataset.view='moved');
@@ -101,6 +101,8 @@ function run(){
  function update(v){
   if(!active)return;
   progress=T.MathUtils.clamp(v,0,1);active.apply(progress);
+  const lift=active.centerLift?.(progress)??0, shift=lift-phoneLift;phoneLift=lift;
+  if(shift&&!preset){camera.position.y+=shift;orbit.target.y+=shift;orbit.update();}
   const n=Math.round(100*progress);scrub.value=n;percent.value=n+'%';stage.dataset.progress=n;
   // Blender keyframe probes: when verifying this page, observe the actual group positions.
   if(keyName==='pump'){stage.dataset.rear=active.parts.FanCover.position.x.toFixed(3);stage.dataset.rotor=active.parts.Rotor.position.x.toFixed(3);}
@@ -139,7 +141,7 @@ function run(){
  }
  async function show(name){
   if(name===keyName&&active)return;
-  const tag=++token;const old=active;playback(false);progress=0;selected='';dark=false;preset=null;keyName=name;active=null;floorIndex=null;leftReady=false;blender.clear();
+  const tag=++token;const old=active;playback(false);progress=0;selected='';dark=false;preset=null;phoneLift=0;returnAngle=null;keyName=name;active=null;floorIndex=null;leftReady=false;blender.clear();
   if(old)scene.remove(old.root);
   delete stage.dataset.rear;delete stage.dataset.rotor;delete stage.dataset.angle;delete stage.dataset.part;delete stage.dataset.finish;delete stage.dataset.floor;
   showMode(name);poster.hidden=name!=='pump';renderer.domElement.style.visibility='hidden';
@@ -158,15 +160,21 @@ function run(){
  for(const b of tabs)b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.scene);show(b.dataset.scene);};
  addEventListener('hashchange',()=>show(getKey()));
  $('.brand').onclick=e=>{e.preventDefault();history.replaceState(null,'','#pump');show('pump');};
- play.onclick=()=>{if(preset)view(false);if(playing){playback(false);return;}if(floorIndex!==null)selectFloor(null);if(progress>=1)update(0);playback(true);};
- scrub.oninput=()=>{if(preset)view(false);playback(false);update(+scrub.value/100);playback(false);};
+ function beginSpread(){
+  if(active?.explodedAngle!==undefined&&returnAngle===null){returnAngle=foldValue;setFold(active.explodedAngle);}
+ }
+ function returnAssembled(){
+  update(0);if(returnAngle!==null){const old=returnAngle;returnAngle=null;setFold(old);}
+ }
+ play.onclick=()=>{if(preset)view(false);if(playing){playback(false);return;}if(floorIndex!==null)selectFloor(null);if(progress>=1)update(0);if(progress<=.01)beginSpread();playback(true);};
+ scrub.oninput=()=>{if(preset)view(false);playback(false);const v=+scrub.value/100;if(v===0){returnAssembled();}else{if(progress===0)beginSpread();update(v);}playback(false);};
  function selectFloor(level){if(!active?.setFloor)return;playback(false);floorIndex=level;active.setFloor(level);floorSelect.value=level===null?'':String(level);stage.dataset.floor=level===null?'all':String(level+1);view(false);syncBlender();}
  floorSelect.onchange=()=>selectFloor(floorSelect.value===''?null:Number(floorSelect.value));
- startButton.onclick=()=>{if(preset)view(false);if(floorIndex!==null)selectFloor(null);update(0);playback(false);};endButton.onclick=()=>{if(preset)view(false);if(floorIndex!==null)selectFloor(null);update(1);playback(false);};
- reset.onclick=resetBlender.onclick=()=>view(false);back.onclick=()=>view(!reverse);fold.oninput=()=>setFold(fold.value);
+ startButton.onclick=()=>{if(preset)view(false);if(floorIndex!==null)selectFloor(null);returnAssembled();playback(false);};endButton.onclick=()=>{if(preset)view(false);if(floorIndex!==null)selectFloor(null);beginSpread();update(1);playback(false);};
+ reset.onclick=resetBlender.onclick=()=>view(false);back.onclick=()=>view(!reverse);fold.oninput=()=>{returnAngle=null;setFold(fold.value);};
  for(const b of presetBtns)b.onclick=()=>{
   const next=active?.presets?.[b.dataset.preset];if(!next)return;
-  playback(false);update(0);setFold(next.angle);
+  playback(false);returnAngle=null;update(0);setFold(next.angle);
   preset=next;reverse=b.dataset.preset==='camera'||b.dataset.preset==='hinge';
   presetBtns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   camera.position.set(...next.position);camera.zoom=1;orbit.target.set(...next.target);orbit.update();fit();

@@ -19,11 +19,11 @@ export function createBlenderPane(host){
   const o=new T.Mesh(new T.PlaneGeometry(...sz),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(pow),side:T.DoubleSide}));o.position.set(...xyz);o.lookAt(0,0,0);env.add(o);
  }
  const pmrem=new T.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(env,.024,.1,40).texture;scene.environmentIntensity=.83;pmrem.dispose();
- const loaded=new Map();let model=null,anim=null,pairs=[],byPart=new Map(),hitMeshes=[],serial=0,dirty=true,src=null,fitWidth=8,inSync=false,lastW=0,lastH=0;const meshToPart=new WeakMap(), format=host.parentElement;
+ const loaded=new Map();let model=null,anim=null,pairs=[],byPart=new Map(),hitMeshes=[],serial=0,dirty=true,src=null,fitWidth=8,fitAspect=1.85,inSync=false,lastW=0,lastH=0;const meshToPart=new WeakMap(), format=host.parentElement;
  const renderPose=document.querySelector('#render-pose'),status=document.querySelector('#render-status');
  let onOrbit=()=>{},onPick=()=>{},lastPointer=null;
  const ray=new T.Raycaster(),pointer=new T.Vector2();
- function fit(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;const r=w/h,x=Math.max(fitWidth,fitWidth/1.85*r);Object.assign(camera,{left:-x/2,right:x/2,top:x/r/2,bottom:-x/r/2});camera.updateProjectionMatrix();if(lastW!==w||lastH!==h){renderer.setSize(w,h,false);lastW=w;lastH=h;}dirty=true;}
+ function fit(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;const r=w/h,x=Math.max(fitWidth,fitWidth/fitAspect*r);Object.assign(camera,{left:-x/2,right:x/2,top:x/r/2,bottom:-x/r/2});camera.updateProjectionMatrix();if(lastW!==w||lastH!==h){renderer.setSize(w,h,false);lastW=w;lastH=h;}dirty=true;}
  new ResizeObserver(fit).observe(host);
  let driving=false;
  orbit.addEventListener('start',()=>driving=true);orbit.addEventListener('change',()=>{dirty=true;if(driving&&!inSync)onOrbit(camera,orbit.target);});orbit.addEventListener('end',()=>{driving=false;});
@@ -51,7 +51,15 @@ export function createBlenderPane(host){
     for(const part of Object.keys(source.parts))collect(part,model.getObjectByName(part));
     anim=new T.AnimationMixer(model);for(const clip of result.animations)anim.clipAction(clip).play();
    }else{
-    const path=new WeakMap();let i=0;source.root.traverse(o=>{const id='sync_'+i++;const target=model.getObjectByName(id);if(target){pairs.push([o,target]);path.set(o,target);}});
+    const path=new WeakMap();let i=0;source.root.traverse(o=>{const id='sync_'+i++;const target=model.getObjectByName(id);if(target){
+     pairs.push([o,target]);path.set(o,target);
+     // 玻璃、屏幕和镀层在两边更新；左侧保留 Blender 导出的网格及场景光照。
+     if(key==='phone'&&o.isMesh&&target.isMesh&&o.material?.name?.match(/^(phone-|duo-screen)/)){
+      const m=o.material.clone();
+      if(m.isMeshPhysicalMaterial)m.roughness=Math.min(1,m.roughness+.018);
+      target.material=m;
+     }
+    }});
     if(pairs.length!==i)throw Error('Blender scene mapping incomplete: '+pairs.length+'/'+i);
     for(const [part,group] of Object.entries(source.parts))collect(part,path.get(group));
    }
@@ -59,8 +67,8 @@ export function createBlenderPane(host){
    format.dataset.state='ready';dirty=true;fit();return true;
   }catch(error){if(ticket===serial){format.dataset.state='error';status.textContent='Blender 模型暂未载入';console.error(error);}return false;}
  }
- function pose(p,w,caption){
-  if(!model)return;fitWidth=w;renderPose.textContent=caption;
+ function pose(p,w,caption,aspect=1.85){
+  if(!model)return;fitWidth=w;fitAspect=aspect;renderPose.textContent=caption;
   if(anim)anim.setTime((1+100*p)/24);
   else for(const [from,to] of pairs){to.position.copy(from.position);to.quaternion.copy(from.quaternion);to.scale.copy(from.scale);to.visible=from.visible;}
   format.dataset.progress=Math.round(p*100);
@@ -70,7 +78,7 @@ export function createBlenderPane(host){
   for(const [name,slots] of byPart)for(const x of slots){if(x.e){x.m.emissive.copy(x.e);x.m.emissiveIntensity=x.i;if(name===part){x.m.emissive.lerp(new T.Color('#20b8a4'),.6);x.m.emissiveIntensity=Math.max(.62,x.i);}}}
   dirty=true;
  }
- function finish(night){if(!model)return;model.traverse(o=>{const list=Array.isArray(o.material)?o.material:[o.material];for(const m of list){if(m?.name.startsWith('phone-finish'))m.color.set(night?'#424d60':'#e1e4e6');if(m?.name.startsWith('phone-shell'))m.color.set(night?'#243042':'#e5e3dc');if(m?.name.startsWith('duo-screen'))m.color.set(night?'#809bc3':'#ffffff');}});dirty=true;}
+ function finish(night){if(!model)return;model.traverse(o=>{const list=Array.isArray(o.material)?o.material:[o.material];for(const m of list){if(m?.name.startsWith('phone-finish'))m.color.set(night?'#444f62':'#dce1e8');if(m?.name.startsWith('phone-shell'))m.color.set(night?'#273445':'#e6e2da');if(m?.name.startsWith('duo-screen'))m.color.set(night?'#92a9cb':'#ffffff');}});dirty=true;}
  function tick(){if(!model||!host.clientWidth)return;orbit.update();if(dirty){dirty=false;renderer.render(scene,camera);}}
  function clear(){++serial;if(model)scene.remove(model);model=null;format.dataset.state='loading';status.textContent='正在载入 Blender 模型…';}
  return {load,pose,setView,select,tick,finish,clear,onOrbit:f=>onOrbit=f,onPick:f=>onPick=f};
