@@ -10,6 +10,8 @@
 | 软物质 · Soft Matter | [`soft-matter/`](soft-matter/README.md) | [/soft-matter/](https://lab.dreamium.si/soft-matter/) |
 | 现实被液化 · Liquid Reality | [`liquid-reality/`](liquid-reality/README.md) | [/liquid-reality/](https://lab.dreamium.si/liquid-reality/) |
 
+| 三维交互展台 · 3D Gallery | [`3d-gallery/`](3d-gallery/README.md) | [/3d-gallery/](https://lab.dreamium.si/3d-gallery/) |
+
 ## 文件夹怎么找
 
 ```text
@@ -26,6 +28,7 @@ soft-matter/               实验 001：软物质
 liquid-reality/            实验 002：现实被液化
   index.html               独立 HTML，包含样式和交互
   README.md                实验说明
+3d-gallery/                实验 003：三维交互展台（Blender / Three.js）
 public/                    全站共用的静态文件：图标、404、站点地图
 scripts/                   全站发布检查
 deployment/               部署说明、旧域名跳转规则
@@ -49,6 +52,7 @@ npm run dev
 - 总入口：`http://localhost:3000/`
 - 软物质：`http://localhost:3000/soft-matter/`
 - 现实被液化：`http://localhost:3000/liquid-reality/`
+- 三维交互展台：`http://localhost:3000/3d-gallery/`
 
 ```sh
 npm run build       # 构建到 dist/

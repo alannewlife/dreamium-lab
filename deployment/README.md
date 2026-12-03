@@ -7,7 +7,7 @@
 - 输出：`dist`
 - Node.js：22
 - 主入口：https://lab.dreamium.si/
-- 实验直达：`/soft-matter/`、`/liquid-reality/`
+- 实验直达：`/soft-matter/`、`/liquid-reality/`、`/3d-gallery/`
 
 个人主页的两张实验卡片直接打开对应实验；集合页为可选入口。Pages 将发布目录映射成 URL，不使用额外服务器或反向代理。
 
@@ -25,6 +25,8 @@
 
 ## 目录整理后的发布
 
-总入口仍为根 `index.html`，实验目录为 `soft-matter/`、`liquid-reality/`。两个实验均由根 `vite.config.ts` 注册入口，源码归属调整不改变线上路径。软物质开发约束已下沉至 `soft-matter/AGENTS.md`。
+总入口仍为根 `index.html`，实验目录为 `soft-matter/`、`liquid-reality/`。各实验均由根 `vite.config.ts` 注册入口，源码归属调整不改变线上路径。软物质开发约束已下沉至 `soft-matter/AGENTS.md`。
 
-发布流程保持：在本地完成 `npm run build`、`npm test` 后，提交并推送到 GitHub `main`，由 Pages 自动构建。核验 Pages 的生产部署对应本次提交、最终阶段为 `success`，并检查首页和两个实验直达地址。
+发布流程保持：在本地完成 `npm run build`、`npm test` 后，提交并推送到 GitHub `main`，由 Pages 自动构建。核验 Pages 的生产部署对应本次提交、最终阶段为 `success`，并检查首页和三个实验直达地址。
+
+新增三维交互展台保留其独立页面和依赖，不改旧域名跳转。实验专属 GLB 由 Vite 输出到 `dist/assets/`。

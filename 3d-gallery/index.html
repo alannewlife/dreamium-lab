@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1017"><meta name="description" content="同一页体验工业泵、折叠手机和办公建筑的实时三维模型。">
+<title>三维交互展台 · Dreamium Lab</title><link rel="canonical" href="https://lab.dreamium.si/3d-gallery/"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="./src/style.css">
+</head><body>
+<div class="app">
+<header class="top"><a class="brand" href="#pump"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.7 20.3 7.3v9.4L12 21.3l-8.3-4.6V7.3L12 2.7Z M3.7 7.3 12 12l8.3-4.7M12 12v9.3"/></svg></span><span class="brand-text"><strong>三维交互展台</strong><span id="site-purpose">并排体验 Blender 导出模型与 Three.js 实时场景</span></span></a><nav aria-label="切换模型"><button data-scene="pump" aria-pressed="true">工业泵</button><button data-scene="phone" aria-pressed="false">折叠手机</button><button data-scene="building" aria-pressed="false">办公建筑</button></nav><div class="views" aria-label="显示模式"><button data-view="compare" aria-label="并排对比" aria-pressed="true">对比</button><button data-view="three" aria-label="Three.js 实时视图" aria-pressed="false">3D</button><button data-view="blender" aria-label="Blender 导出模型视图" aria-pressed="false">Blender</button></div></header>
+<main>
+<section class="workspace" aria-label="交互模型">
+<div class="panes" data-view="compare"><figure id="render" data-state="loading"><figcaption><b>Blender · 导出模型</b><span id="render-pose">装配</span></figcaption><div id="render-canvas"></div><span id="render-status" role="status">正在载入 Blender 模型…</span><div class="stage-bottom"><span>拖动旋转 · 两侧视角同步</span><button id="reset-blender" aria-label="重置 Blender 视角" disabled>重置视角</button></div></figure><div id="stage" data-state="loading">
+<img id="poster" src="./assets/blender-poster.webp" alt="工业泵拆解渲染图">
+<div class="stage-bar"><span id="badge">Three.js · 实时 3D</span><span id="selected" aria-live="polite"></span></div>
+<div class="stage-bottom"><span>拖动旋转 · 滚轮或双指缩放</span><button id="reset" aria-label="重置视角" disabled>重置视角</button></div>
+<span id="status" role="status">正在载入 3D 模型…</span>
+</div></div>
+<div class="controls">
+<div class="buttons"><button id="play" class="primary" disabled>播放拆解</button><button id="assembly" disabled>装配</button><button id="explosion" disabled>完全拆开</button><button id="back" hidden disabled>看背面</button><button id="finish" hidden disabled>深色</button></div>
+<div class="phone-presets" hidden aria-label="手机细节视角"><button data-preset="camera">后摄特写</button><button data-preset="side">侧键</button><button data-preset="hinge">顶部与铰链</button></div><div class="sliders"><label class="slider"><span id="scrub-label">拆解进度</span><input id="scrub" type="range" min="0" max="100" step="1" value="0" disabled><output id="percent" for="scrub">0%</output></label>
+<label class="slider" id="fold-wrap" hidden><span>开合角度</span><input id="fold" type="range" min="0" max="180" step="1" value="132" disabled><output id="degrees" for="fold">132°</output></label></div>
+</div>
+</section>
+<aside><div class="sidehead"><h1 id="scene-title">工业泵</h1><p id="description">用 Blender 制作拆解关键帧，查看从电机到叶轮的结构。</p></div><label id="floor-wrap" hidden>楼层 <select id="building-floor" aria-label="选择楼层"></select></label><div class="parts" id="parts" aria-label="按部件查看"></div><div class="detail" id="detail">点选零件查看说明</div><div id="credit"></div><a class="lab-back" href="/">← 返回实验目录</a></aside>
+</main>
+</div>
+<dialog id="poster-dialog"><form method="dialog"><button>关闭</button></form><img src="./assets/blender-poster.webp" alt="Blender 的完整拆解渲染"></dialog>
+<script type="module" src="./src/viewer.js"></script></body></html>

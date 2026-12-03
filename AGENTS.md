@@ -7,6 +7,7 @@
 - `index.html` + `hub/`：总入口、实验卡片、首页样式与封面。
 - `soft-matter/`：软物质实验的入口、源码、测试、文档与独立导出配置。修改前必读 `soft-matter/AGENTS.md`，其中规定冻结区、数据流与勿修复清单。
 - `liquid-reality/`：水纹实验，独立 HTML，见该目录 `README.md`。
+- `3d-gallery/`：三维交互展台，见该目录 `README.md`。
 - `public/`：全站共用静态文件，不放实验源码。
 - `scripts/`：全站发布检查；`deployment/`：部署说明；`docs/`：站点历史方案。
 - `dist/`、`dist-single/`：生成产物，不直接编辑。
@@ -26,7 +27,7 @@ npm test           # 必须在 build 后运行
 npm run preview
 ```
 
-Cloudflare Pages 按目录提供页面：`/`、`/soft-matter/`、`/liquid-reality/`，不得因源码整理改变公开网址。
+Cloudflare Pages 按目录提供页面：`/`、`/soft-matter/`、`/liquid-reality/`、`/3d-gallery/`，不得因源码整理改变公开网址。
 
 重启开发服务器前，先用 `lsof -nP -iTCP:3000 -sTCP:LISTEN` 找到旧进程，再终止并后台启动 `npm run dev`，curl 验证 200。
 
