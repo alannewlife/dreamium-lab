@@ -5,7 +5,7 @@ import { resolve, dirname } from 'node:path'
 
 const root = resolve('dist')
 test('发布物包含实验入口、三个实验和明确的 404', () => {
-  for (const file of ['index.html', 'soft-matter/index.html', 'liquid-reality/index.html', '3d-gallery/index.html', '404.html']) {
+  for (const file of ['index.html', 'soft-matter/index.html', 'liquid-reality/index.html', '3d-gallery/index.html', '404.html', 'third-party-licenses.txt']) {
     assert.ok(existsSync(resolve(root, file)), `缺少可直接访问的页面 ${file}`)
   }
   assert.match(readFileSync(resolve(root, 'index.html'), 'utf8'), /有趣实验/)

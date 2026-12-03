@@ -21,6 +21,7 @@ export default defineConfig({
   server: { port: 3000 },
   resolve: { alias: { '@': path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'soft-matter/src') } },
   build: {
+    license: { fileName: 'third-party-licenses.txt' },
     rollupOptions: {
       input: {
         hub: fileURLToPath(new URL('./index.html', import.meta.url)),
