@@ -170,7 +170,12 @@ function run(){
  scrub.oninput=()=>{if(preset)view(false);playback(false);const v=+scrub.value/100;if(v===0){returnAssembled();}else{if(progress===0)beginSpread();update(v);}playback(false);};
  function selectFloor(level){if(!active?.setFloor)return;playback(false);floorIndex=level;active.setFloor(level);floorSelect.value=level===null?'':String(level);stage.dataset.floor=level===null?'all':String(level+1);view(false);syncBlender();}
  floorSelect.onchange=()=>selectFloor(floorSelect.value===''?null:Number(floorSelect.value));
- startButton.onclick=()=>{if(preset)view(false);if(floorIndex!==null)selectFloor(null);returnAssembled();playback(false);};endButton.onclick=()=>{if(preset)view(false);if(floorIndex!==null)selectFloor(null);beginSpread();update(1);playback(false);};
+ startButton.onclick=()=>{if(preset)view(false);if(floorIndex!==null)selectFloor(null);returnAssembled();playback(false);};endButton.onclick=()=>{
+  // 手机全拆是总览入口，不能继承滚轮、捏合或拖拽留下的近景。
+  if(preset||keyName==='phone')view(false);
+  if(floorIndex!==null)selectFloor(null);
+  beginSpread();update(1);playback(false);
+ };
  reset.onclick=resetBlender.onclick=()=>view(false);back.onclick=()=>view(!reverse);fold.oninput=()=>{returnAngle=null;setFold(fold.value);};
  for(const b of presetBtns)b.onclick=()=>{
   const next=active?.presets?.[b.dataset.preset];if(!next)return;
