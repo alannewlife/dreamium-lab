@@ -1,0 +1,17 @@
+{
+  "user_input": {
+    "theme": "秋日城市里的普通生活",
+    "location": "台北",
+    "season": "秋季",
+    "weather": "阴天，路面微湿",
+    "timeline": "同一天的连续生活记录",
+    "count": 3,
+    "aspect_ratio": "9:16",
+    "character": "自主设计一位年轻东亚女性，整组同一人物，不沿用任何历史人物",
+    "ootd": "由模型自主设计一次完整穿搭并锁定，整组一致",
+    "style": "真实自然的手机生活纪实随拍",
+    "landmarks": "auto",
+    "references": null,
+    "additional_requirements": "从零开始，不引用任何历史图片、人物、服装、城市或事件；先建立独立主参考，再分别生成三张独立照片，禁止拼贴、海报、说明文字。生活事件优先。"
+  }
+}

@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>写真手帖 · 把日常，拍成写真 | Dreamium Lab</title>
+    <meta
+      name="description"
+      content="从苏州雪日到台北雨天，学会用一套 AI 摄影提示词保持人物与穿搭一致，写出连续的生活片段。附基础引擎提示词。"
+    />
+    <link rel="icon" href="./camera.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true">
+      <defs>
+        <symbol id="heart" viewBox="0 0 66 62">
+          <path
+            fill="#ff99ae"
+            d="M32 56C-18 27 9 -10 29 18C44 -13 86 10 32 56"
+          />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 30 20">
+          <path
+            d="M2 10Q17 9 27 10M19 3L28 10L19 17"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="star" viewBox="0 0 46 60">
+          <path
+            d="M24 2Q25 27 45 30Q25 33 22 58Q19 32 1 30Q21 25 24 2"
+            fill="#ffce63"
+            stroke="#a26438"
+            stroke-width="2"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <a href="/" class="brand"
+        ><img src="./camera.svg" alt="" />Dreamium Lab</a
+      >
+      <nav>
+        <a href="#guide">怎么用</a><a href="#taipei">生成的结果</a
+        ><a class="navlink" href="#prompt"
+          >输入需求<svg><use href="#heart" /></svg
+        ></a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <h1>
+            把日常<br />拍成<span
+              >写真<svg viewBox="0 0 220 28">
+                <path
+                  d="M4 23Q74 0 211 9Q143 10 86 24"
+                  fill="none"
+                  stroke="#ff91a8"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                /></svg
+            ></span>
+            <svg class="love"><use href="#heart" /></svg>
+          </h1>
+          <p>
+            湖边看雪、窗边喝咖啡、书店翻书。<br />写一次需求，让 AI
+            拍出一整组生活写真。<small class="platform"
+              >推荐在 <b>ChatGPT</b> 里使用，也可以试试其他支持生图的 AI
+              平台。</small
+            >
+          </p>
+          <a class="primary" href="#guide"
+            >看看怎么用 <svg><use href="#arrow" /></svg
+          ></a>
+          <svg class="trail" aria-hidden="true" viewBox="0 0 200 100">
+            <path
+              d="M3 33C57 108 151 23 107 19S82 111 181 54"
+              stroke="#dc7a89"
+              stroke-width="2.5"
+              stroke-dasharray="5 8"
+              stroke-linecap="round"
+              fill="none"
+            />
+            <g transform="translate(178 48) rotate(18)" fill="#ff9bb1">
+              <ellipse cy="-12" rx="8" ry="12" />
+              <ellipse cy="-12" rx="8" ry="12" transform="rotate(72)" />
+              <ellipse cy="-12" rx="8" ry="12" transform="rotate(144)" />
+              <ellipse cy="-12" rx="8" ry="12" transform="rotate(216)" />
+              <ellipse cy="-12" rx="8" ry="12" transform="rotate(288)" />
+              <circle r="7" fill="#ffe382" />
+            </g>
+          </svg>
+        </div>
+        <div class="album">
+          <svg class="spark"><use href="#star" /></svg>
+          <div class="deck">
+            <div class="print" data-position="front">
+              <button aria-label="放大沿着落雪的湖岸散步">
+                <img src="./assets/suzhou-7.webp" alt="沿着落雪的湖岸散步" />
+              </button>
+              <div class="caption">
+                A Snowy Walk <svg><use href="#heart" /></svg>
+              </div>
+              <img class="sticker" src="./camera.svg" alt="" />
+            </div>
+            <div class="print" data-position="right">
+              <button aria-label="查看咖啡馆窗边掩着嘴笑">
+                <img src="./assets/suzhou-1.webp" alt="咖啡馆窗边掩着嘴笑" />
+              </button>
+              <div class="caption">
+                Coffee by the Window <svg><use href="#heart" /></svg>
+              </div>
+              <img class="sticker" src="./camera.svg" alt="" />
+            </div>
+            <div class="print" hidden>
+              <button aria-label="查看从车窗望向雪景">
+                <img src="./assets/suzhou-8.webp" alt="从车窗望向雪景" />
+              </button>
+              <div class="caption">
+                Through the Window <svg><use href="#heart" /></svg>
+              </div>
+              <img class="sticker" src="./camera.svg" alt="" />
+            </div>
+            <div class="print" hidden>
+              <button aria-label="查看在街边接过热饮">
+                <img src="./assets/suzhou-4.webp" alt="在街边接过热饮" />
+              </button>
+              <div class="caption">
+                Something Warm <svg><use href="#heart" /></svg>
+              </div>
+              <img class="sticker" src="./camera.svg" alt="" />
+            </div>
+            <div class="print" hidden>
+              <button aria-label="查看俯身挑选唱片">
+                <img src="./assets/suzhou-9.webp" alt="俯身挑选唱片" />
+              </button>
+              <div class="caption">
+                Record Hunting <svg><use href="#heart" /></svg>
+              </div>
+              <img class="sticker" src="./camera.svg" alt="" />
+            </div>
+            <div class="print" hidden>
+              <button aria-label="查看在书店低头翻书">
+                <img src="./assets/suzhou-6.webp" alt="在书店低头翻书" />
+              </button>
+              <div class="caption">
+                Between Pages <svg><use href="#heart" /></svg>
+              </div>
+              <img class="sticker" src="./camera.svg" alt="" />
+            </div>
+            <div class="print" hidden>
+              <button aria-label="查看在金鸡湖边看雪">
+                <img src="./assets/suzhou-5.webp" alt="在金鸡湖边看雪" />
+              </button>
+              <div class="caption">
+                By the Lake <svg><use href="#heart" /></svg>
+              </div>
+              <img class="sticker" src="./camera.svg" alt="" />
+            </div>
+            <div class="print" data-position="left">
+              <button aria-label="查看夜色里坐在街头长椅上">
+                <img src="./assets/suzhou-10.webp" alt="夜色里坐在街头长椅上" />
+              </button>
+              <div class="caption">
+                City Lights <svg><use href="#heart" /></svg>
+              </div>
+              <img class="sticker" src="./camera.svg" alt="" />
+            </div>
+          </div>
+          <div class="paging">
+            <button aria-label="上一张">
+              <svg><use href="#arrow" /></svg></button
+            ><span aria-live="off">01 / 08</span
+            ><button aria-label="下一张">
+              <svg><use href="#arrow" /></svg>
+            </button>
+            <button class="autoplay" aria-label="暂停轮播">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 4h4v16H6zm8 0h4v16h-4z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <article id="guide">
+        <div class="wrap">
+          <h2>一组写真，怎么拍<span>How to</span></h2>
+          <p class="lead">
+            两份提示词一起发送，参考图按需添加。点点图里的元素，看看怎么用。
+          </p>
+          <div class="workflow">
+            <svg
+              class="links"
+              viewBox="0 0 900 440"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <marker
+                  id="tip"
+                  markerWidth="9"
+                  markerHeight="9"
+                  refX="7"
+                  refY="4"
+                  orient="auto"
+                >
+                  <path
+                    d="M1 1L8 4L1 7"
+                    stroke="#cc536e"
+                    fill="none"
+                    stroke-width="1.6"
+                  />
+                </marker>
+              </defs>
+              <g
+                stroke="#cc536e"
+                stroke-dasharray="5 9"
+                stroke-width="3"
+                stroke-linecap="round"
+                fill="none"
+                marker-end="url(#tip)"
+              >
+                <path d="M178 90Q245 89 275 151" />
+                <path d="M178 337Q241 333 274 274" />
+                <path d="M722 90Q655 89 625 151" />
+                <path d="M722 337Q659 333 626 274" />
+              </g>
+            </svg>
+            <button
+              class="piece portrait zoom"
+              aria-haspopup="dialog"
+              aria-label="1 放大台北人物穿搭照"
+            >
+              <img
+                src="./assets/t4.webp"
+                alt="台北主参考，穿橄榄绿外套、牛仔裤和帆布鞋，背棕色斜挎包的女性"
+              /><span><i>1</i>人物穿搭照</span>
+            </button>
+            <a class="piece coat" href="#clothes"
+              ><img src="./assets/coat.svg" alt="" /><span
+                ><i>2</i>服装单品图</span
+              ></a
+            >
+            <a class="piece engine" href="#md"
+              ><img src="./assets/engine.svg" alt="" /><span
+                ><i>3</i>基础引擎提示词</span
+              ></a
+            >
+            <a class="piece request" href="#theme"
+              ><img src="./assets/request.svg" alt="" /><span
+                ><i>4</i>输入需求</span
+              ></a
+            >
+            <a class="piece chat" href="#taipei"
+              ><img src="./assets/chat.svg" alt="AI 对话" /><span
+                >查看生成的结果 <svg><use href="#arrow" /></svg></span
+            ></a>
+          </div>
+          <div class="guide-notes">
+            <div>
+              <h3>
+                <button class="portrait-link" aria-haspopup="dialog">
+                  <i>1</i>人物穿搭照 <small>可选</small>
+                </button>
+              </h3>
+              <p>
+                想保留照片里的人和衣服，就上传一张清晰的全身照。图里这张是 AI
+                为台北系列设计的主参考，不计入成片数量。
+              </p>
+            </div>
+            <div id="clothes" tabindex="-1">
+              <h3><i>2</i>服装单品图 <small>可选</small></h3>
+              <p>
+                只想指定衣服，上传单品图就够了。两种图一起传时，补一句「人物参考图
+                1，衣服参考图 2」。
+              </p>
+            </div>
+            <div>
+              <h3><i>3</i>基础引擎提示词</h3>
+              <p>
+                这份提示词固定复用，无需修改。任选一种格式下载，直接作为附件放进对话里即可。发送需求后，AI
+                会保持人物和穿搭一致，自动批量生成一组照片，每张记录一个不同的生活片段。
+              </p>
+              <div class="files">
+                <a class="primary" id="md" download="基础引擎提示词.md"
+                  >下载基础引擎 <small>MD</small></a
+                ><a id="json" download="基础引擎提示词.json">下载 JSON</a>
+              </div>
+            </div>
+            <div>
+              <h3><i>4</i>输入需求</h3>
+              <p>
+                填好主题、地点和张数。已上传引擎就选「只复制本次需求」。也可以直接选「复制完整提示词」，里面已包含引擎。
+              </p>
+              <a class="to-form" href="#theme"
+                >填写本次需求 <svg><use href="#arrow" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <section id="taipei" class="wrap" tabindex="-1">
+        <h2>生成的结果<span>Taipei</span></h2>
+        <div class="prints">
+          <button class="zoom">
+            <img
+              loading="lazy"
+              src="./assets/t5.webp"
+              alt="在捷运车厢里看手机"
+            />捷运车厢</button
+          ><button class="zoom">
+            <img
+              loading="lazy"
+              src="./assets/t1.webp"
+              alt="在东门站出口看手机"
+            />东门站</button
+          ><button class="zoom">
+            <img
+              loading="lazy"
+              src="./assets/t6.webp"
+              alt="在咖啡店柜台接过咖啡"
+            />咖啡店</button
+          ><button class="zoom">
+            <img
+              loading="lazy"
+              src="./assets/t3.webp"
+              alt="夜里从便利店走出来"
+            />便利店的夜灯
+          </button>
+        </div>
+        <p class="result">
+          橄榄绿外套和棕色斜挎包一直没变，手里的手机换成了咖啡，街灯也慢慢亮了。
+        </p>
+      </section>
+      <article id="prompt">
+        <div class="wrap">
+          <h2><i>4</i>输入需求<span>Try it!</span></h2>
+          <p class="lead">
+            台北的需求已经填好了。直接试一次，或改成你想去的城市。
+          </p>
+          <form class="editor">
+            <div class="editor-head">
+              <h3>拍摄设定</h3>
+              <button type="reset">恢复台北示例</button>
+            </div>
+            <div class="fields"></div>
+            <details id="more">
+              <summary>人物、穿搭与其他要求</summary>
+              <div class="fields"></div>
+            </details>
+            <details>
+              <summary>查看本次 user_input</summary>
+              <pre></pre>
+            </details>
+            <div class="actions">
+              <button type="submit" class="primary">复制完整提示词</button
+              ><button type="button" id="short">只复制本次需求</button>
+            </div>
+            <div role="status"></div>
+            <textarea
+              hidden
+              readonly
+              aria-label="手动复制提示词"
+              rows="6"
+            ></textarea>
+            <p>
+              点「复制完整提示词」，把基础引擎提示词和本次需求一起粘贴到新的生图对话，发送一次即可。AI
+              会先建立主参考，再批量生成
+              <strong id="amount"></strong>
+              张独立照片。实际输出取决于工具的批量生图能力。
+            </p>
+            <details>
+              <summary>已有引擎文件，怎么用？</summary>
+              <p>
+                上传<a href="#md">第 3 项里的 基础引擎提示词</a
+                >，再粘贴「只复制本次需求」的内容，一起发送。使用自己的参考图时，在「人物、穿搭与其他要求」中改掉自主设计的描述，再把照片附在同一条消息里。
+              </p>
+            </details>
+          </form>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <a href="/">Dreamium Lab</a><a href="#">回到页首</a
+      ><small
+        ><a id="ma-license">Ma Shan Zheng</a> ·
+        <a id="caveat-license">Caveat</a></small
+      >
+    </footer>
+    <dialog aria-label="图片预览">
+      <button aria-label="关闭预览">关闭</button><img alt="" />
+    </dialog>
+  </body>
+</html>

@@ -27,6 +27,7 @@ export default defineConfig({
         hub: fileURLToPath(new URL('./index.html', import.meta.url)),
         softMatter: fileURLToPath(new URL('./soft-matter/index.html', import.meta.url)),
         liquidReality: fileURLToPath(new URL('./liquid-reality/index.html', import.meta.url)),
+        prompt: fileURLToPath(new URL('./prompt/index.html', import.meta.url)),
         gallery3d: fileURLToPath(new URL('./3d-gallery/index.html', import.meta.url)),
       },
     },

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="750 240 170 170" fill="none" stroke="#61403e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M1 1L8 4L1 7" stroke="#cc536e" stroke-width="1.7"/></marker>
+ <g id="file"><path d="M0 0H79L107 28V128H0Z" fill="#fffefa"/><path d="M79 0V28H107" fill="#ffe7e9"/></g>
+ <g id="spark"><path d="M0 -16Q2 0 12 0Q1 2 0 16Q-2 1 -12 0Q-2 -1 0 -16" fill="#ffe4a0" stroke-width="2"/></g>
+</defs><g transform="translate(782 260) rotate(-6 54 64)">
+ <use href="#file"/>
+ <path d="M18 29H53M18 48H85M18 67H75M18 86H50"/>
+ <path fill="#ffced9" d="M45 110L51 90L108 33Q115 29 122 45L65 102Z"/>
+ <path d="M51 90L65 102M98 44L111 56M51 99L56 104"/>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="307 116 346 228" fill="none" stroke="#61403e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<rect x="316" y="127" width="328" height="206" rx="23" fill="#fffefa"/>
+<path d="M316 178H644"/>
+<g fill="#ffbac9" stroke="none"><circle cx="338" cy="153" r="5"/><circle cx="355" cy="153" r="5"/><circle cx="372" cy="153" r="5"/></g>
+<text x="480" y="161" font-size="24" fill="#543938" stroke="none" text-anchor="middle" font-family="sans-serif">AI 对话</text>
+<rect x="340" y="202" width="53" height="44" rx="7" fill="#ffeff0"/>
+<circle cx="357" cy="215" r="4"/><path d="M345 239L356 228L364 234L376 218L389 236M411 215H552M411 232H510"/>
+<path d="M351 280V304M339 292H363M393 292H510"/>
+<circle cx="600" cy="290" r="24" fill="#d65070" stroke="none"/>
+<path stroke="white" stroke-width="3.5" d="M600 302V278M590 288L600 278L610 288"/>
+</svg>
